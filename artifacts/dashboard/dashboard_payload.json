@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-03-03T12:29:25",
+  "portfolio_scale": {
+    "total_sku": 27555,
+    "total_categories": 11,
+    "total_subcategories": 90,
+    "total_brands": 2313,
+    "top_category_by_sku": {
+      "category": "Beauty & Hygiene",
+      "sku_count": 7867
+    }
+  },
+  "discount_health": {
+    "total_no_discount_skus": 12326,
+    "avg_discount_pct": 11.82,
+    "pct_heavy_discount_gt_30": 14.0,
+    "category_highest_avg_discount": "Kitchen, Garden & Pets"
+  },
+  "pricing_risk": {
+    "pct_priced_significantly_above_category_median": 41.40809290509889,
+    "pct_priced_significantly_below_category_median": 39.98911268372346,
+    "lowest_3_rated_categories": [
+      "Kitchen, Garden & Pets",
+      "Bakery, Cakes & Dairy",
+      "Beauty & Hygiene"
+    ]
+  },
+  "quality": {
+    "pct_missing_ratings": 31.3
+  }
+}

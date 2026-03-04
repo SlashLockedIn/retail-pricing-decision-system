@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Discount Risk | Retail DSS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <a href="/risk">Risk</a>
+  <style>
+    .kpi-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .box { background:white; border-radius:12px; padding:16px; box-shadow:0 6px 18px rgba(0,0,0,0.05); }
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding:10px; border-bottom:1px solid #eee; font-size: 13px; }
+    th { text-align:left; color:#444; }
+    .badge { padding:6px 10px; border-radius:999px; font-weight:600; display:inline-block; }
+    .badge-high { background:#ffe5e5; color:#c0392b; }
+    .badge-med { background:#fff2d6; color:#b9770e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="dashboard-header">
+      <h1>Discount Risk Detection</h1>
+      <div class="subtitle">Isolation Forest anomaly monitoring</div>
+      <div style="margin-top:10px;">
+        <a href="/" style="color:white; margin-right:12px;">Dashboard</a>
+        <a href="/analytics" style="color:white; margin-right:12px;">Analytics</a>
+        <a href="/risk" style="color:white;">Risk</a>
+      </div>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="kpi-grid">
+      <div class="card card-red">
+        <p>Anomalies detected</p>
+        <h3>{{ kpis.anomalies_detected }}</h3>
+      </div>
+      <div class="card card-orange">
+        <p>% of catalog flagged</p>
+        <h3>{{ "%.2f"|format(kpis.pct_flagged) }}%</h3>
+      </div>
+      <div class="card card-purple">
+        <p>Worst anomaly score</p>
+        <h3>{{ "%.3f"|format(kpis.worst_anomaly_score) }}</h3>
+      </div>
+      <div class="card card-blue">
+        <p>Most affected category</p>
+        <h3 style="font-size:18px;">{{ kpis.most_affected_category }}</h3>
+      </div>
+    </div>
+
+    <div style="height:18px;"></div>
+
+    <!-- SKU checker -->
+    <div class="box">
+      <h3 style="margin-top:0;">Check a SKU</h3>
+      <form method="POST">
+        <select name="sku_idx" style="width:100%; padding:10px; border-radius:10px; border:1px solid #ddd;">
+          {% for o in options[:800] %}
+            <option value="{{ o.idx }}">{{ o.label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" style="margin-top:10px; padding:10px 14px; border:none; border-radius:10px; background:#1f3c88; color:white; font-weight:600;">
+          Run Risk Check
+        </button>
+      </form>
+
+      {% if result %}
+        <div style="margin-top:14px;">
+          <div style="font-size:16px; font-weight:700;">{{ result.status }} (score: {{ "%.3f"|format(result.score) }})</div>
+          <div style="margin-top:8px; color:#555;">
+            <div><b>Product:</b> {{ result.product }}</div>
+            <div><b>Category:</b> {{ result.category }} | <b>Brand:</b> {{ result.brand }}</div>
+            <div><b>Sale price:</b> {{ result.sale_price }} | <b>Discount %:</b> {{ "%.2f"|format(result.discount_pct) if result.discount_pct is not none else "NA" }} | <b>Rating:</b> {{ result.rating if result.rating is not none else "NA" }}</div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <b>Reason highlights</b>
+            <ul>
+              {% for r in result.reasons %}
+                <li>{{ r }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div style="height:18px;"></div>
+
+    <!-- Top 20 anomalies table -->
+    <div class="box">
+      <h3 style="margin-top:0;">Top 20 Anomalies</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th>Sale Price</th>
+            <th>Discount %</th>
+            <th>Rating</th>
+            <th>Anomaly Score</th>
+            <th>Flag</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in table_rows %}
+          <tr>
+            <td>{{ row.product }}</td>
+            <td>{{ row.category }}</td>
+            <td>{{ row.brand }}</td>
+            <td>{{ row.sale_price }}</td>
+            <td>{{ "%.2f"|format(row.discount_pct) if row.discount_pct is not none else "NA" }}</td>
+            <td>{{ row.rating if row.rating is not none else "NA" }}</td>
+            <td>{{ "%.3f"|format(row.score) }}</td>
+            <td>
+              {% if row.flag == "High" %}
+                <span class="badge badge-high">High</span>
+              {% else %}
+                <span class="badge badge-med">Medium</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>

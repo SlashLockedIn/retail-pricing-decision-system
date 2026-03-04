@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Analytics | Retail DSS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .chart-card {
+      background: white;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .chart-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="dashboard-header">
+    <h1>Analytics</h1>
+    <div class="subtitle">Diagnostic charts (Plotly)</div>
+    <div style="margin-top:10px;">
+      <a href="/" style="color:white; margin-right:12px;">Dashboard</a>
+      <a href="/analytics" style="color:white;">Analytics</a>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">{{ charts.fig1 | safe }}</div>
+    <div class="chart-card">{{ charts.fig2 | safe }}</div>
+    <div class="chart-card">{{ charts.fig3 | safe }}</div>
+    <div class="chart-card">{{ charts.fig4 | safe }}</div>
+  </div>
+
+  <div style="height:16px;"></div>
+
+  <div class="chart-card">
+    {{ charts.fig5 | safe }}
+  </div>
+
+</div>
+
+</body>
+</html>
